@@ -1,0 +1,74 @@
+{
+  "name": "SignDoc SaaS — Dev Environment",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
+
+  // ── Ferramentas e extensões ────────────────────────────
+  "features": {
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.11"
+    },
+    "ghcr.io/devcontainers/features/mongodb:1": {
+      "version": "7"
+    },
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+
+  // ── Extensões VS Code (abre automaticamente no Codespace) ──
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "ms-python.python",
+        "mongodb.mongodb-vscode",
+        "bradlc.vscode-tailwindcss",
+        "formulahendry.auto-rename-tag",
+        "christian-kohler.path-intellisense",
+        "ms-azuretools.vscode-docker",
+        "GitHub.copilot"
+      ],
+      "settings": {
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "python.defaultInterpreterPath": "/usr/local/bin/python3",
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  },
+
+  // ── Portas expostas automaticamente ───────────────────
+  "forwardPorts": [3000, 5000, 27017],
+  "portsAttributes": {
+    "3000": {
+      "label": "🖥️ Frontend React",
+      "onAutoForward": "openBrowser",
+      "protocol": "http"
+    },
+    "5000": {
+      "label": "⚙️ Backend API",
+      "onAutoForward": "notify",
+      "protocol": "http"
+    },
+    "27017": {
+      "label": "🍃 MongoDB",
+      "onAutoForward": "silent"
+    }
+  },
+
+  // ── Script de setup automático ─────────────────────────
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+
+  // ── Variáveis de ambiente no Codespace ────────────────
+  "remoteEnv": {
+    "MONGO_URI": "mongodb://localhost:27017/signdoc",
+    "JWT_SECRET": "signdoc_dev_secret_codespace_2026",
+    "NODE_ENV": "development",
+    "REACT_APP_API_URL": "http://localhost:5000/api"
+  },
+
+  // ── Mounts ────────────────────────────────────────────
+  "mounts": [
+    "source=signdoc-node-modules-backend,target=${containerWorkspaceFolder}/backend/node_modules,type=volume",
+    "source=signdoc-node-modules-frontend,target=${containerWorkspaceFolder}/frontend/node_modules,type=volume"
+  ]
+}
